@@ -1,7 +1,7 @@
 import os, random, requests
 
 # Her çalışmada gönderme, "ara sıra" olsun (0.6 = %60 ihtimalle gönder)
-if #random.random() > 0.6:
+# if random.random() > 0.6:
     raise SystemExit
 
 TOKEN = os.environ["BOT_TOKEN"]
