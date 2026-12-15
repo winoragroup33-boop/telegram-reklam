@@ -1,7 +1,7 @@
 name: reklam
 on:
   schedule:
-    - cron: "0 8,12,16,19 * * *"   # UTC saati, Türkiye = +3
+    - cron: "*/5 * * * *"   # 5 dakikada bir
   workflow_dispatch:
 jobs:
   send:
@@ -13,3 +13,4 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
