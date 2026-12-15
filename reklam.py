@@ -1,14 +1,17 @@
-import os, random, requests
+import os, requests
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
 FORCE = os.environ.get("FORCE") == "true"   # elle çalıştırıldı mı?
 
-MESAJLAR = [
-    "📺 YouTube kanalımıza abone ol, yeni videoları kaçırma!\nhttps://www.youtube.com/@Winoratvv",
-    "🔥 iddaa'ya üye ol, fırsatlardan ilk sen haberdar ol!\nhttps://www.iddaa.com/uye-ol/305675",
-    "📸 Instagram'da bizi takip edin!\nhttps://www.instagram.com/winoratv/",
-]
+MESAJ = (
+    "📺 YouTube kanalımıza abone ol, yeni videoları kaçırma!\n"
+    "https://www.youtube.com/@Winoratvv\n\n"
+    "🔥 iddaa'ya üye olup bayimizi seçebilirsiniz.!\n"
+    "https://www.iddaa.com/uye-ol/305675\n\n"
+    "📸 Instagram'da bizi takip edin!\n"
+    "https://www.instagram.com/winoratv/"
+)
 
 def gonder(metin):
     r = requests.post(
@@ -23,4 +26,4 @@ def gonder(metin):
 if FORCE:
     gonder("✅ Test mesajı: bot çalışıyor.")
 
-gonder(random.choice(MESAJLAR))
+gonder(MESAJ)
